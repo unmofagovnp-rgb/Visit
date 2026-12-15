@@ -226,27 +226,6 @@
     });
   });
 </script>
-<!-- Include EmailJS SDK -->
-<script src="https://jsdelivr.net"></script>
-
-<input type="email" id="recipient-email" placeholder="Enter recipient email" required />
-<button onclick="sendFrontendLink()">Send Link</button>
-
-<script>
-  emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS Public Key
-
-  function sendFrontendLink() {
-    const email = document.getElementById("recipient-email").value.trim();
-    const frontendUrl = window.location.href; // Automatically grabs your live frontend URL
-
-    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
-      to_email: email,
-      link: frontendUrl
-    })
-    .then(() => alert("Link sent successfully!"))
-    .catch((err) => console.error("Failed to send:", err));
-  }
-</script>
 
 
 
